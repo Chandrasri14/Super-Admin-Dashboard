@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import styles from "./Detail.module.css";
-import { sampleEmployees } from "../data"; // Import sample data
+import { sampleEmployees } from "../data";
 
-// Formatters
+// Format time helper
 const formatTime = (timeStr) => {
   if (!timeStr || timeStr === "--") return "--";
   const date = new Date(`1970-01-01T${timeStr}`);
@@ -20,7 +20,6 @@ const Detail = () => {
   const [attendance, setAttendance] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Filters
   const [dateFilter, setDateFilter] = useState("");
   const [monthFilter, setMonthFilter] = useState("All");
   const [yearFilter, setYearFilter] = useState("All");
@@ -29,10 +28,7 @@ const Detail = () => {
   const recordsPerPage = 10;
 
   useEffect(() => {
-    // Load employee from sample data
-    const employeeData = sampleEmployees.find(
-      (emp) => emp.id.toString() === id
-    );
+    const employeeData = sampleEmployees.find((emp) => emp.id.toString() === id);
 
     if (employeeData) {
       setEmployee(employeeData);
@@ -47,19 +43,15 @@ const Detail = () => {
 
   // Filtering
   let filteredRecords = attendance;
-  if (dateFilter) {
-    filteredRecords = filteredRecords.filter((r) => r.date === dateFilter);
-  }
-  if (monthFilter !== "All") {
+  if (dateFilter) filteredRecords = filteredRecords.filter((r) => r.date === dateFilter);
+  if (monthFilter !== "All")
     filteredRecords = filteredRecords.filter(
       (r) => new Date(r.date).getMonth() + 1 === parseInt(monthFilter, 10)
     );
-  }
-  if (yearFilter !== "All") {
+  if (yearFilter !== "All")
     filteredRecords = filteredRecords.filter(
       (r) => new Date(r.date).getFullYear() === parseInt(yearFilter, 10)
     );
-  }
 
   const totalPages = Math.ceil(filteredRecords.length / recordsPerPage);
   const currentRecords = filteredRecords.slice(
@@ -101,15 +93,21 @@ const Detail = () => {
 
         {/* Attendance Records */}
         <div className={styles.rightPanel}>
+          <h3>Attendance Records</h3>
+
+          {/* Filters */}
           <div className={styles.headerRow}>
-            <h3>Attendance Records</h3>
             <div className={styles.filterBox}>
               <label>Date:</label>
               <input
                 type="date"
                 value={dateFilter}
                 onChange={(e) => setDateFilter(e.target.value)}
+                style={{ caretColor: "auto" }}
               />
+            </div>
+
+            <div className={styles.filterBox}>
               <label>Month:</label>
               <select
                 value={monthFilter}
@@ -117,14 +115,15 @@ const Detail = () => {
               >
                 <option value="All">All</option>
                 {[
-                  "January", "February", "March", "April", "May", "June",
-                  "July", "August", "September", "October", "November", "December"
-                ].map((m, i) => (
-                  <option key={i + 1} value={i + 1}>
-                    {m}
-                  </option>
+                  "January","February","March","April","May","June",
+                  "July","August","September","October","November","December"
+                ].map((m,i) => (
+                  <option key={i+1} value={i+1}>{m}</option>
                 ))}
               </select>
+            </div>
+
+            <div className={styles.filterBox}>
               <label>Year:</label>
               <select
                 value={yearFilter}
@@ -132,19 +131,15 @@ const Detail = () => {
               >
                 <option value="All">All</option>
                 {[...new Set(attendance.map((r) => new Date(r.date).getFullYear()))].map(
-                  (yr) => (
-                    <option key={yr} value={yr}>
-                      {yr}
-                    </option>
-                  )
+                  (yr) => <option key={yr} value={yr}>{yr}</option>
                 )}
               </select>
-              <button onClick={clearFilters} className={styles.clearBtn}>
-                Clear
-              </button>
             </div>
+
+            <button onClick={clearFilters} className={styles.clearBtn}>Clear</button>
           </div>
 
+          {/* Table */}
           {currentRecords.length === 0 ? (
             <p>No records found.</p>
           ) : (
@@ -184,9 +179,7 @@ const Detail = () => {
                   >
                     Prev
                   </button>
-                  <span>
-                    Page {currentPage} of {totalPages}
-                  </span>
+                  <span>Page {currentPage} of {totalPages}</span>
                   <button
                     disabled={currentPage === totalPages}
                     onClick={() => setCurrentPage(currentPage + 1)}

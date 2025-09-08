@@ -1,31 +1,27 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./AdminLogin.module.css"; 
-import axios from "axios";
 
 const SuperAdminLogin = () => {
   const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
-  const [error] = useState("");
+  const [error, setError] = useState("");
 
   const navigate = useNavigate();
 
-  const handleLogin = async (e) => {
+  // Hardcoded credentials
+  const HARD_CODED_USER = "superadmin";
+  const HARD_CODED_PASS = "admin123";
+
+  const handleLogin = (e) => {
     e.preventDefault();
 
-    try {
-      const res = await axios.post(
-        `http://localhost:8080/login/superadmin-login?userName=${userName}&password=${password}`
-      );
-
-      if (res.status === 200) {
-        sessionStorage.setItem("superAdminLoggedIn", "true"); 
-        navigate("/superadmin-dashboard", { replace: true });
-      } else {
-        alert("Invalid superadmin credentials");
-      }
-    } catch (err) {
-      alert("Something went wrong");
+    // Frontend-only check
+    if (userName === HARD_CODED_USER && password === HARD_CODED_PASS) {
+      sessionStorage.setItem("superAdminLoggedIn", "true"); 
+      navigate("/dashboard", { replace: true });
+    } else {
+      setError("Invalid username or password");
     }
   };
 
@@ -46,7 +42,7 @@ const SuperAdminLogin = () => {
             <input
               type="text"
               id="userName"
-              placeholder="Enter username or email"
+              placeholder="Enter username"
               value={userName}
               onChange={(e) => setUserName(e.target.value)}
               className={styles.inputField}

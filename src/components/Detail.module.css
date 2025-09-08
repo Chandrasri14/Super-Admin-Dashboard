@@ -1,105 +1,107 @@
+/* Detail.module.css - Styled Version (like 2nd image) */
 
 .detailContainer {
-  padding: 20px 40px;
-  width: 500%;
+  padding: 20px;
+  width: 100%;
   box-sizing: border-box;
-  background-color: #eaf4ff;
+  background-color: #f2f7ff; /* light blue background */
   min-height: 100vh;
-  font-family: Arial, sans-serif;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  width: 90vw;      /* ✅ force full screen */
+  
+  
 }
 
 .backBtn {
-  background-color: #6c757d;
+  background-color: #007bff; /* blue button */
   color: white;
   border: none;
-  padding: 10px 20px;
+  padding: 10px 18px;
   border-radius: 6px;
   cursor: pointer;
-  margin-bottom: 15px;
+  margin-bottom: 20px;
   font-weight: 500;
+  font-size: 15px;
   transition: background-color 0.2s;
 }
 
 .backBtn:hover {
-  background-color: #5a6268;
+  background-color: #0056b3;
 }
 
 .content {
   display: flex;
-  gap: 30px;
-  margin-top: 10px;
+  flex-direction: column;
+  gap: 20px;
 }
 
+/* Left panel - employee info */
 .leftPanel {
-  flex: 1;
-  min-width: 280px;
   background-color: white;
   padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  border-top: 5px solid #28a745;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  border: 2px solid #e9ecef;
+  border-top: 6px solid #28a745; /* ✅ green top strip */
 }
 
 .leftPanel h3 {
-  color: #28a745;
+  color: #28a745; /* green title */
+  margin-top: 0;
   margin-bottom: 15px;
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 700;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #c3e6cb;
 }
 
 .employeeInfo p {
-  margin: 10px 0;
-  font-size: 15px;
+  margin: 8px 0;
   padding: 6px 0;
-  border-bottom: 1px solid #dee2e6;
-}
-
-.employeeInfo p:last-child {
-  border-bottom: none;
+  color: #495057;
+  font-size: 15px;
+  display: flex;
+  justify-content: flex-start;
 }
 
 .employeeInfo strong {
-  display: inline-block;
+  color: #2c3e50;
   min-width: 120px;
-  color: #0056b3;
+  display: inline-block;
+  font-weight: 600;
 }
 
+/* Right panel - attendance records */
 .rightPanel {
-  flex: 2.5;
   background-color: white;
   padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  border-top: 5px solid #007bff;
-  display: flex;
-  flex-direction: column;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  border: 2px solid #e9ecef;
+  border-top: 6px solid #007bff; /* ✅ blue top strip */
+  width: 100%;
+  box-sizing: border-box;
 }
+
 
 .rightPanel h3 {
-  color: #007bff;
-  font-size: 20px;
-  font-weight: 600;
+  color: #007bff; /* blue title */
+  margin-top: 0;
   margin-bottom: 15px;
+  font-size: 20px;
+  font-weight: 700;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #b8daff;
 }
 
+/* Filter controls */
 .headerRow {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
   flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
   margin-bottom: 15px;
-}
-
-.filterBox {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.filterBox label {
-  font-size: 14px;
-  font-weight: 500;
+  gap: 12px;
 }
 
 .filterBox input,
@@ -108,33 +110,45 @@
   font-size: 14px;
   border: 1px solid #ced4da;
   border-radius: 6px;
+  min-width: 120px;
+  height: 34px;
 }
 
-.filterBox button {
-  padding: 6px 12px;
-  font-size: 14px;
-  border-radius: 6px;
+.filterBox input:focus,
+.filterBox select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+.clearBtn {
   background-color: #007bff;
   color: white;
   border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
   cursor: pointer;
+  font-size: 14px;
+  height: 34px;
+  transition: background-color 0.2s;
 }
 
-.filterBox button:hover {
+.clearBtn:hover {
   background-color: #0056b3;
 }
 
+/* Attendance table */
 .attendanceTable {
   width: 100%;
   border-collapse: collapse;
   margin-top: 15px;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-size: 14px;
 }
 
 .attendanceTable th {
-  background-color: #007bff;
+  background-color: #007bff; /* Blue header */
   color: white;
   padding: 12px;
   text-align: left;
@@ -142,73 +156,61 @@
 }
 
 .attendanceTable td {
-  padding: 12px;
+  padding: 10px;
   border-bottom: 1px solid #dee2e6;
+  color: #495057;
 }
 
+/* Absent rows */
 .absentRow {
   background-color: #fff5f5;
   color: #dc3545;
 }
 
-.absentRow:hover {
-  background-color: #ffe3e3;
+.absentRow td {
+  color: #dc3545; /* red text like in image */
 }
 
-.pagination {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.pagination button {
-  padding: 6px 12px;
-  font-size: 14px;
-  border: 1px solid #dee2e6;
+.attendanceTable tr:not(.absentRow):hover {
   background-color: #f8f9fa;
-  color: #007bff;
+}
+
+/* Responsive adjustments */
+@media (min-width: 992px) {
+  .content {
+    flex-direction: row;
+  }
+  
+  .leftPanel {
+    flex: 1;
+    max-width: 320px;
+  }
+  
+  .rightPanel {
+    flex: 2;
+  }
+}
+.employeeInfo {
+  background-color: #f9f9f9;
+  border: 1px solid #dcdcdc;
+  border-left: 6px solid #6c757d; /* ✅ grey strip */
   border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.2s;
+  padding: 15px 20px;
+  margin-top: 10px;
 }
 
-.pagination button:hover {
-  background-color: #007bff;
-  color: white;
+/* Employee info rows inside inner box */
+.employeeInfo p {
+  margin: 8px 0;
+  color: #495057;
+  font-size: 15px;
+  display: flex;
+  justify-content: flex-start;
 }
 
-.pagination button:disabled {
-  background-color: #ccc;
-  color: white;
-  cursor: not-allowed;
-}
-
-.activePage {
-  background-color: #007bff !important;
-  color: white !important;
+.employeeInfo strong {
+  color: #2c3e50;
+  min-width: 120px;
+  display: inline-block;
   font-weight: 600;
 }
-
-.noRecords {
-  text-align: center;
-  padding: 30px;
-  font-size: 16px;
-  color: #6c757d;
-}
-
-.clearBtn {
-  background-color: #007bff; /* Blue */
-  color: white;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: background 0.3s ease;
-}
-
-.clearBtn:hover {
-  background-color: #0056b3; /* Darker blue */
-}
-
