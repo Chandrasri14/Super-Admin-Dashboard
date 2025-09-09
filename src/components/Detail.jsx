@@ -1,7 +1,8 @@
+// Detail.jsx
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import styles from "./Detail.module.css";
 import { sampleEmployees } from "../data";
+import styles from "./Detail.module.css";
 
 // Format time helper
 const formatTime = (timeStr) => {
@@ -28,11 +29,27 @@ const Detail = () => {
   const recordsPerPage = 10;
 
   useEffect(() => {
-    const employeeData = sampleEmployees.find((emp) => emp.id.toString() === id);
+    const employeeData = sampleEmployees.find(
+      (emp) => emp.id.toString() === id
+    );
 
     if (employeeData) {
       setEmployee(employeeData);
-      setAttendance(employeeData.attendance);
+
+      // ✅ Add dummy records for pagination test
+      const extended = [];
+      for (let i = 0; i < 25; i++) {
+        extended.push({
+          date: `2025-09-${(i + 1).toString().padStart(2, "0")}`,
+          status: i % 5 === 0 ? "Absent" : "Present",
+          timeIn: "09:00:00",
+          timeOut: "17:00:00",
+          workHours: 8,
+          fn: "Present",
+          an: "Present",
+        });
+      }
+      setAttendance([...employeeData.attendance, ...extended]);
     } else {
       setEmployee(null);
       setAttendance([]);
@@ -43,7 +60,8 @@ const Detail = () => {
 
   // Filtering
   let filteredRecords = attendance;
-  if (dateFilter) filteredRecords = filteredRecords.filter((r) => r.date === dateFilter);
+  if (dateFilter)
+    filteredRecords = filteredRecords.filter((r) => r.date === dateFilter);
   if (monthFilter !== "All")
     filteredRecords = filteredRecords.filter(
       (r) => new Date(r.date).getMonth() + 1 === parseInt(monthFilter, 10)
@@ -70,17 +88,21 @@ const Detail = () => {
   if (!employee) return <div>No employee found</div>;
 
   return (
-    <div className={styles.detailContainer}>
-      <button className={styles.backBtn} onClick={() => navigate(-1)}>
-        ← Back
-      </button>
+    <div className={styles["fullscreen-container"]}>
+      {/* Top Bar */}
+      <div className={styles["top-bar"]}>
+        <button className={styles["back-btn"]} onClick={() => navigate(-1)}>
+          ← Back
+        </button>
+        <h2 className={styles["page-title"]}>Employee: {employee.name}</h2>
+      </div>
 
-      <div className={styles.content}>
-        {/* Employee Info */}
-        <div className={styles.leftPanel}>
-          <h3>Employee Info</h3>
-          <div className={styles.employeeInfo}>
-            <p><strong>Employee ID:</strong> {employee.id}</p>
+      <div className={styles["content-wrapper"]}>
+        {/* Left Panel */}
+        <div className={styles["left-panel"]}>
+          <div className={styles["employee-card"]}>
+            <h3>Employee Info</h3>
+            <p><strong>ID:</strong> {employee.id}</p>
             <p><strong>Name:</strong> {employee.name}</p>
             <p><strong>Gender:</strong> {employee.gender}</p>
             <p><strong>Phone:</strong> {employee.phone}</p>
@@ -91,74 +113,67 @@ const Detail = () => {
           </div>
         </div>
 
-        {/* Attendance Records */}
-        <div className={styles.rightPanel}>
+        {/* Right Panel */}
+        <div className={styles["right-panel"]}>
           <h3>Attendance Records</h3>
 
           {/* Filters */}
-          <div className={styles.headerRow}>
-            <div className={styles.filterBox}>
-              <label>Date:</label>
-              <input
-                type="date"
-                value={dateFilter}
-                onChange={(e) => setDateFilter(e.target.value)}
-                style={{ caretColor: "auto" }}
-              />
-            </div>
-
-            <div className={styles.filterBox}>
-              <label>Month:</label>
-              <select
-                value={monthFilter}
-                onChange={(e) => setMonthFilter(e.target.value)}
-              >
-                <option value="All">All</option>
-                {[
-                  "January","February","March","April","May","June",
-                  "July","August","September","October","November","December"
-                ].map((m,i) => (
-                  <option key={i+1} value={i+1}>{m}</option>
+          <div className={styles["filter-row"]}>
+            <input
+              type="date"
+              value={dateFilter}
+              onChange={(e) => setDateFilter(e.target.value)}
+            />
+            <select
+              value={monthFilter}
+              onChange={(e) => setMonthFilter(e.target.value)}
+            >
+              <option value="All">All Months</option>
+              {[
+                "January","February","March","April","May","June",
+                "July","August","September","October","November","December"
+              ].map((m, i) => (
+                <option key={i + 1} value={i + 1}>{m}</option>
+              ))}
+            </select>
+            <select
+              value={yearFilter}
+              onChange={(e) => setYearFilter(e.target.value)}
+            >
+              <option value="All">All Years</option>
+              {[...new Set(attendance.map((r) => new Date(r.date).getFullYear()))]
+                .map((yr) => (
+                  <option key={yr} value={yr}>{yr}</option>
                 ))}
-              </select>
-            </div>
-
-            <div className={styles.filterBox}>
-              <label>Year:</label>
-              <select
-                value={yearFilter}
-                onChange={(e) => setYearFilter(e.target.value)}
-              >
-                <option value="All">All</option>
-                {[...new Set(attendance.map((r) => new Date(r.date).getFullYear()))].map(
-                  (yr) => <option key={yr} value={yr}>{yr}</option>
-                )}
-              </select>
-            </div>
-
-            <button onClick={clearFilters} className={styles.clearBtn}>Clear</button>
+            </select>
+            <button className={styles["clear-btn"]} onClick={clearFilters}>
+              Clear
+            </button>
           </div>
 
-          {/* Table */}
-          {currentRecords.length === 0 ? (
-            <p>No records found.</p>
-          ) : (
-            <>
-              <table className={styles.attendanceTable}>
-                <thead>
-                  <tr>
-                    <th>Date</th>
-                    <th>Status</th>
-                    <th>Time In</th>
-                    <th>Time Out</th>
-                    <th>Work Hours</th>
-                    <th>FN</th>
-                    <th>AN</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {currentRecords.map((rec, idx) => (
-                    <tr key={idx} className={rec.status === "Absent" ? styles.absentRow : ""}>
+          {/* Attendance Table */}
+          <div className={styles["table-wrapper"]}>
+            <table className={styles["custom-table"]}>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Time In</th>
+                  <th>Time Out</th>
+                  <th>Work Hours</th>
+                  <th>FN</th>
+                  <th>AN</th>
+                </tr>
+              </thead>
+              <tbody>
+                {currentRecords.length === 0 ? (
+                  <tr><td colSpan="7">No records found</td></tr>
+                ) : (
+                  currentRecords.map((rec, idx) => (
+                    <tr
+                      key={idx}
+                      className={rec.status === "Absent" ? styles["absent-row"] : ""}
+                    >
                       <td>{rec.date}</td>
                       <td>{rec.status}</td>
                       <td>{formatTime(rec.timeIn)}</td>
@@ -167,28 +182,43 @@ const Detail = () => {
                       <td>{rec.fn}</td>
                       <td>{rec.an}</td>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
 
-              {totalPages > 1 && (
-                <div className={styles.pagination}>
-                  <button
-                    disabled={currentPage === 1}
-                    onClick={() => setCurrentPage(currentPage - 1)}
-                  >
-                    Prev
-                  </button>
-                  <span>Page {currentPage} of {totalPages}</span>
-                  <button
-                    disabled={currentPage === totalPages}
-                    onClick={() => setCurrentPage(currentPage + 1)}
-                  >
-                    Next
-                  </button>
-                </div>
-              )}
-            </>
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <div className={styles["pagination-controls"]}>
+              <button
+                className={styles["page-btn"]}
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage(currentPage - 1)}
+              >
+                Prev
+              </button>
+
+              {[...Array(totalPages)].map((_, i) => (
+                <button
+                  key={i}
+                  className={`${styles["page-btn"]} ${
+                    currentPage === i + 1 ? styles["active"] : ""
+                  }`}
+                  onClick={() => setCurrentPage(i + 1)}
+                >
+                  {i + 1}
+                </button>
+              ))}
+
+              <button
+                className={styles["page-btn"]}
+                disabled={currentPage === totalPages}
+                onClick={() => setCurrentPage(currentPage + 1)}
+              >
+                Next
+              </button>
+            </div>
           )}
         </div>
       </div>

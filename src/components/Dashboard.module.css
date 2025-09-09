@@ -74,6 +74,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  
 }
 
 .filterSection label {
@@ -89,6 +90,7 @@
   background-color: white;
   min-width: 180px;
   cursor: pointer;
+  color:#333;
 }
 
 .filterSection select:hover {

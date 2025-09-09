@@ -12,13 +12,12 @@ const AgencyList = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 5;
 
-  const searchRef = useRef(null); // ✅ Ref for the search input
-
-  // Removed the touchstart blur effect to fix cursor visibility on touch devices
+  const searchRef = useRef(null);
 
   useEffect(() => {
     const selectedAgency =
-      sampleAgencies.find((a) => a.id.toString() === agencyId) || sampleAgencies[0];
+      sampleAgencies.find((a) => a.id.toString() === agencyId) ||
+      sampleAgencies[0];
     setAgency(selectedAgency);
 
     const agencyEmployees = sampleEmployees.filter(
@@ -48,8 +47,8 @@ const AgencyList = () => {
   const totalPages = Math.ceil(filteredEmployees.length / itemsPerPage);
 
   return (
-    <div className="agency-list-container">
-      {/* Back + Heading */}
+    <div className="fullscreen-container">
+      {/* Top Bar */}
       <div className="top-bar">
         <button className="back-btn" onClick={() => navigate(-1)}>
           ← Back
@@ -59,82 +58,102 @@ const AgencyList = () => {
         </h2>
       </div>
 
-      {/* Agency Details Card */}
-      <div className="agency-details-card">
-        <h3>{agency?.agencyName}</h3>
-        <p><strong>Agency Type:</strong> {agency?.agencyType}</p>
-        <p><strong>Contact Person:</strong> {agency?.contactPersonName}</p>
-        <p><strong>Phone:</strong> {agency?.phoneNumber}</p>
-        <p><strong>Email:</strong> {agency?.email}</p>
-      </div>
+      {/* Split Layout */}
+      <div className="content-wrapper">
+        {/* Left Sidebar - Agency Details */}
+        <aside className="left-panel">
+          <div className="agency-details-card">
+            <h3>{agency?.agencyName}</h3>
+            <p>
+              <strong>Agency Type:</strong> {agency?.agencyType}
+            </p>
+            <p>
+              <strong>Contact Person:</strong> {agency?.contactPersonName}
+            </p>
+            <p>
+              <strong>Phone:</strong> {agency?.phoneNumber}
+            </p>
+            <p>
+              <strong>Email:</strong> {agency?.email}
+            </p>
+          </div>
+        </aside>
 
-      {/* Search */}
-      <input
-        type="text"
-        ref={searchRef}
-        className="search-box"
-        placeholder="Search by ID or Name..."
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-        style={{ caretColor: "auto" }} // Ensure cursor shows on mobile
-      />
+        {/* Right Content - Employees Table */}
+        <main className="right-panel">
+          <input
+            type="text"
+            ref={searchRef}
+            className="search-box"
+            placeholder="Search by ID or Name..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
 
-      {/* Employee Table */}
-      <div className="table-wrapper">
-        <table className="custom-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Name</th>
-              <th>Role</th>
-              <th>Contact</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {currentEmployees.map((emp) => (
-              <tr
-                key={emp.id}
-                onClick={() => handleRowClick(emp)}
-                style={{ cursor: "pointer" }}
-              >
-                <td>{emp.id}</td>
-                <td>{emp.name}</td>
-                <td>{emp.role}</td>
-                <td>{emp.phone}</td>
-                <td>
-                  <button
-                    className="delete-btn"
-                    onClick={(e) => handleDelete(emp.id, e)}
+          <div className="table-wrapper no-scrollbar">
+            <table className="custom-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Role</th>
+                  <th>Contact</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {currentEmployees.map((emp) => (
+                  <tr
+                    key={emp.id}
+                    onClick={() => handleRowClick(emp)}
+                    style={{ cursor: "pointer" }}
                   >
-                    🗑
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+                    <td>{emp.id}</td>
+                    <td>{emp.name}</td>
+                    <td>{emp.role}</td>
+                    <td>{emp.phone}</td>
+                    <td>
+                      <button
+                        className="delete-btn"
+                        onClick={(e) => handleDelete(emp.id, e)}
+                      >
+                        🗑
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+                {currentEmployees.length === 0 && (
+                  <tr>
+                    <td colSpan="5" style={{ textAlign: "center", padding: 20 }}>
+                      No employees found
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
 
-      {/* Pagination */}
-      <div className="pagination-controls">
-        <button
-          className="page-btn"
-          disabled={currentPage === 1}
-          onClick={() => setCurrentPage((prev) => prev - 1)}
-        >
-          Prev
-        </button>
-        <span>
-          Page {currentPage} of {totalPages || 1}
-        </span>
-        <button
-          className="page-btn"
-          disabled={currentPage === totalPages || totalPages === 0}
-          onClick={() => setCurrentPage((prev) => prev + 1)}
-        >
-          Next
-        </button>
+          {/* Pagination */}
+          <div className="pagination-controls">
+            <button
+              className="page-btn"
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage((prev) => prev - 1)}
+            >
+              Prev
+            </button>
+            <span>
+              Page {currentPage} of {totalPages || 1}
+            </span>
+            <button
+              className="page-btn"
+              disabled={currentPage === totalPages || totalPages === 0}
+              onClick={() => setCurrentPage((prev) => prev + 1)}
+            >
+              Next
+            </button>
+          </div>
+        </main>
       </div>
     </div>
   );

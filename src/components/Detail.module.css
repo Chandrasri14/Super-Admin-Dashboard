@@ -1,216 +1,250 @@
-/* Detail.module.css - Styled Version (like 2nd image) */
-
-.detailContainer {
-  padding: 20px;
+/* ---------- GLOBAL RESETS (work even with CSS Modules) ---------- */
+:global(html, body, #root) {
+  height: 100%;
   width: 100%;
+  margin: 0;
+  padding: 0;
+}
+:global(*), :global(*::before), :global(*::after) {
   box-sizing: border-box;
-  background-color: #f2f7ff; /* light blue background */
-  min-height: 100vh;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  width: 90vw;      /* ✅ force full screen */
-  
-  
+}
+/* Neutralize any framework/page wrapper that centers content */
+:global(.container),
+:global(.wrapper),
+:global(.page),
+:global(.content) {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-.backBtn {
-  background-color: #007bff; /* blue button */
+/* ---------- APP SHELL ---------- */
+/* Fill the entire viewport and ignore any parent max-width */
+.fullscreen-container {
+  position: fixed;           /* detach from any centered parent */
+  inset: 0;                  /* top:0 right:0 bottom:0 left:0 */
+  display: flex;
+  flex-direction: column;
+  background: #f4f7fb;
+  font-family: "Segoe UI", sans-serif;
+  overflow: auto;            /* allow normal page scroll */
+}
+
+/* Top bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+}
+.back-btn {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-right: 20px;
+}
+.page-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #007bff;
+  margin: 0;
+}
+
+/* ---------- CONTENT AREA ---------- */
+.content-wrapper {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  padding: 16px 24px;        /* comfy inner padding; no outer blank space */
+  gap: 16px;
+}
+
+/* Left panel */
+.left-panel {
+  flex: 0 0 300px;           /* fixed card width on desktop */
+  background: #fff;
+  border-right: 1px solid #eee;
+  padding: 0;                /* card has its own padding */
+}
+.employee-card {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+.employee-card h3 {
+  color: #28a745;
+  margin-bottom: 15px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.employee-card p {
+  margin: 8px 0;
+  color: #495057;
+  font-size: 14px;
+}
+.employee-card strong {
+  color: #2c3e50;
+  min-width: 120px;
+  display: inline-block;
+}
+
+/* Right panel */
+.right-panel {
+  flex: 1;                    /* take remaining width */
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.right-panel h3 {
+  color: #007bff;
+  margin: 0 0 15px 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ---------- FILTERS (professional & aligned) ---------- */
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr)) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 18px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+.filter-row input,
+.filter-row select {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #f9fafb;
+  transition: all 0.25s ease;
+  outline: none;
+}
+.filter-row input:focus,
+.filter-row select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+  background: #ffffff;
+}
+.clear-btn {
+  background: #2563eb;
   color: white;
   border: none;
   padding: 10px 18px;
-  border-radius: 6px;
+  border-radius: 8px;
+  font-size: 14px;
   cursor: pointer;
-  margin-bottom: 20px;
-  font-weight: 500;
-  font-size: 15px;
-  transition: background-color 0.2s;
-}
-
-.backBtn:hover {
-  background-color: #0056b3;
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-/* Left panel - employee info */
-.leftPanel {
-  background-color: white;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
-  border: 2px solid #e9ecef;
-  border-top: 6px solid #28a745; /* ✅ green top strip */
-}
-
-.leftPanel h3 {
-  color: #28a745; /* green title */
-  margin-top: 0;
-  margin-bottom: 15px;
-  font-size: 20px;
-  font-weight: 700;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #c3e6cb;
-}
-
-.employeeInfo p {
-  margin: 8px 0;
-  padding: 6px 0;
-  color: #495057;
-  font-size: 15px;
-  display: flex;
-  justify-content: flex-start;
-}
-
-.employeeInfo strong {
-  color: #2c3e50;
-  min-width: 120px;
-  display: inline-block;
   font-weight: 600;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+.clear-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
 }
 
-/* Right panel - attendance records */
-.rightPanel {
-  background-color: white;
-  padding: 20px;
+/* ---------- TABLE ---------- */
+.table-wrapper {
+  flex: 1;
+  background: white;
   border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
-  border: 2px solid #e9ecef;
-  border-top: 6px solid #007bff; /* ✅ blue top strip */
-  width: 100%;
-  box-sizing: border-box;
+  overflow: auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
 }
-
-
-.rightPanel h3 {
-  color: #007bff; /* blue title */
-  margin-top: 0;
-  margin-bottom: 15px;
-  font-size: 20px;
-  font-weight: 700;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #b8daff;
-}
-
-/* Filter controls */
-.headerRow {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  align-items: center;
-  margin-bottom: 15px;
-  gap: 12px;
-}
-
-.filterBox input,
-.filterBox select {
-  padding: 6px 10px;
-  font-size: 14px;
-  border: 1px solid #ced4da;
-  border-radius: 6px;
-  min-width: 120px;
-  height: 34px;
-}
-
-.filterBox input:focus,
-.filterBox select:focus {
-  outline: none;
-  border-color: #007bff;
-  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
-}
-
-.clearBtn {
-  background-color: #007bff;
-  color: white;
-  border: none;
-  padding: 7px 14px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
-  height: 34px;
-  transition: background-color 0.2s;
-}
-
-.clearBtn:hover {
-  background-color: #0056b3;
-}
-
-/* Attendance table */
-.attendanceTable {
+.custom-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 15px;
-  border-radius: 8px;
-  overflow: hidden;
-  font-size: 14px;
 }
-
-.attendanceTable th {
-  background-color: #007bff; /* Blue header */
+.custom-table thead {
+  background-color: #007bff;
   color: white;
-  padding: 12px;
+}
+.custom-table th,
+.custom-table td {
+  padding: 12px 14px;
   text-align: left;
-  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
 }
-
-.attendanceTable td {
-  padding: 10px;
-  border-bottom: 1px solid #dee2e6;
-  color: #495057;
+.custom-table tbody tr:hover {
+  background: #f9fbff;
 }
-
-/* Absent rows */
-.absentRow {
-  background-color: #fff5f5;
+.absent-row {
+  background: #fff5f5;
   color: #dc3545;
 }
 
-.absentRow td {
-  color: #dc3545; /* red text like in image */
-}
-
-.attendanceTable tr:not(.absentRow):hover {
-  background-color: #f8f9fa;
-}
-
-/* Responsive adjustments */
-@media (min-width: 992px) {
-  .content {
-    flex-direction: row;
-  }
-  
-  .leftPanel {
-    flex: 1;
-    max-width: 320px;
-  }
-  
-  .rightPanel {
-    flex: 2;
-  }
-}
-.employeeInfo {
-  background-color: #f9f9f9;
-  border: 1px solid #dcdcdc;
-  border-left: 6px solid #6c757d; /* ✅ grey strip */
-  border-radius: 6px;
-  padding: 15px 20px;
-  margin-top: 10px;
-}
-
-/* Employee info rows inside inner box */
-.employeeInfo p {
-  margin: 8px 0;
-  color: #495057;
-  font-size: 15px;
+/* ---------- PAGINATION ---------- */
+.pagination-controls {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.page-btn {
+  background: #2563eb;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 999px;      /* pill-style buttons */
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.page-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+.page-btn:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+.active {
+  background: #1e40af;
+  font-weight: 700;
 }
 
-.employeeInfo strong {
-  color: #2c3e50;
-  min-width: 120px;
-  display: inline-block;
-  font-weight: 600;
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1200px) {
+  .left-panel { flex-basis: 260px; }
+}
+@media (max-width: 992px) {
+  .content-wrapper {
+    flex-direction: column;
+    padding: 12px 16px;
+  }
+  .left-panel {
+    flex-basis: auto;
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 16px;
+    margin-bottom: 12px;
+  }
+  .filter-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .filter-row {
+    grid-template-columns: 1fr;
+  }
+  .custom-table {
+    font-size: 13px;
+  }
 }
